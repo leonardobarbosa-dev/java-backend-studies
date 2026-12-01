@@ -17,6 +17,7 @@ public class PublisherService {
             case 1 -> findByName(scanner);
             case 2 -> delete(scanner);
             case 3 -> save(scanner);
+            case 4 -> update(scanner);
             default -> throw new IllegalArgumentException("Opção inválida!");
         }
     }
@@ -81,6 +82,34 @@ public class PublisherService {
         }
 
 
+    }
+
+    private static void update(Scanner scanner) {
+
+        System.out.println("Digite o id da publisher que deseja atualizar:");
+        int id = Integer.parseInt(scanner.nextLine());
+
+        try {
+            if (!PublisherRepository.existsById(id)) {
+                System.out.println("Erro: Publisher não existe");
+                return;
+            }
+
+            System.out.println("Digite o novo nome:");
+            String name = scanner.nextLine();
+
+            // Verifica se o nome está vazio ou contém apenas espaços.
+            if (name.isBlank()) {
+                System.out.println("Erro: O nome não pode ser vazio.");
+                return;
+            }
+
+            Publisher publisher = Publisher.builder().id(id).name(name).build();
+            PublisherRepository.update(publisher);
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao tentar atualizar publisher" + e);
+        }
     }
 
 }
