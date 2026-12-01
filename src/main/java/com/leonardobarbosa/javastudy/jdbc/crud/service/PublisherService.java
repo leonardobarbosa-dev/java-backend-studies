@@ -4,6 +4,7 @@ package com.leonardobarbosa.javastudy.jdbc.crud.service;
 import com.leonardobarbosa.javastudy.jdbc.crud.domain.Publisher;
 import com.leonardobarbosa.javastudy.jdbc.crud.repository.PublisherRepository;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -13,17 +14,10 @@ public class PublisherService {
     public static void buildMenu(int operation, Scanner scanner) {
 
         switch (operation) {
-
-            case 1:
-                findByName(scanner);
-                break;
-
-            case 2:
-                delete(scanner);
-                break;
-
-            default:
-                throw new IllegalArgumentException("Opção inválida!");
+            case 1 -> findByName(scanner);
+            case 2 -> delete(scanner);
+            case 3 -> save(scanner);
+            default -> throw new IllegalArgumentException("Opção inválida!");
         }
     }
 
@@ -66,6 +60,27 @@ public class PublisherService {
         } else {
             System.out.println("Operação cancelada");
         }
+    }
+
+    private static void save(Scanner scanner) {
+
+        System.out.println("Digite o nome do publisher para salvar");
+        String name = scanner.nextLine();
+
+        try {
+            if(PublisherRepository.existsByName(name)) {
+                System.out.println("Erro: Publisher já existe");
+                return;
+            }
+
+            Publisher publisher = Publisher.builder().name(name).build();
+            PublisherRepository.save(publisher);
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+
     }
 
 }

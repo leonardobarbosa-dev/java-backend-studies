@@ -28,8 +28,9 @@ public class PublisherCrudTest {
     private static void publisherMenu() {
 
         System.out.println("Digite o número da operação desejada:");
-        System.out.println("1. Busca por nome ");
-        System.out.println("2. Deletar ");
+        System.out.println("1. Busca por nome");
+        System.out.println("2. Deletar");
+        System.out.println("3. Salvar");
         System.out.println("0. Sair");
     }
 }
