@@ -18,7 +18,7 @@ public class PublisherService {
             case 2 -> delete(scanner);
             case 3 -> save(scanner);
             case 4 -> update(scanner);
-            default -> throw new IllegalArgumentException("Opção inválida!");
+            default -> System.out.println("Opção inválida!");
         }
     }
 

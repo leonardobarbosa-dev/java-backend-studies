@@ -150,7 +150,7 @@ public class PublisherRepository {
 
             int rowsAffected = preparedStatement.executeUpdate();
             if (rowsAffected > 0) {
-                System.out.println("Atualizando publisher");
+                System.out.println("Publisher atualizado com sucesso!");
             } else {
                 System.out.println("Nenhum publisher atualizado");
             }
