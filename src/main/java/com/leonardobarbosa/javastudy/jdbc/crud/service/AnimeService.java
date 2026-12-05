@@ -4,11 +4,13 @@ import com.leonardobarbosa.javastudy.jdbc.crud.domain.Anime;
 import com.leonardobarbosa.javastudy.jdbc.crud.domain.Publisher;
 import com.leonardobarbosa.javastudy.jdbc.crud.repository.AnimeRepository;
 import com.leonardobarbosa.javastudy.jdbc.crud.repository.PublisherRepository;
+import lombok.extern.log4j.Log4j2;
 
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
+@Log4j2
 public class AnimeService {
 
     public static void buildMenu(int operation, Scanner scanner) {
@@ -27,19 +29,24 @@ public class AnimeService {
         System.out.println("Escreva o nome para busca ou deixe vazio para listar todos: ");
         String nameSearch = scanner.nextLine();
 
-        List<Anime> byName = AnimeRepository.findByName(nameSearch);
+        try {
+            List<Anime> byName = AnimeRepository.findByName(nameSearch);
 
-        if (byName.isEmpty()) {
-            System.out.println("Anime não encontrado");
-            return;
-        }
 
-        for (Anime anime: byName) {
-            System.out.printf("[%d] - %s - episódios: %d - Publisher: %s%n",
-                    anime.getId(),
-                    anime.getName(),
-                    anime.getEpisodes(),
-                    anime.getPublisher().getName());
+            if (byName.isEmpty()) {
+                System.out.println("Anime não encontrado");
+                return;
+            }
+
+            for (Anime anime : byName) {
+                System.out.printf("[%d] - %s - episódios: %d - Publisher: %s%n",
+                        anime.getId(),
+                        anime.getName(),
+                        anime.getEpisodes(),
+                        anime.getPublisher().getName());
+            }
+        } catch (SQLException e) {
+            log.error("Erro ao buscar anime", e);
         }
     }
 
@@ -79,7 +86,7 @@ public class AnimeService {
                 return;
             }
 
-            if(AnimeRepository.existsByName(name)) {
+            if (AnimeRepository.existsByName(name)) {
                 System.out.println("Erro: Anime já existe");
                 return;
             }
@@ -110,7 +117,7 @@ public class AnimeService {
             AnimeRepository.save(anime);
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("Erro ao salvar anime", e);
         }
     }
 
@@ -131,6 +138,12 @@ public class AnimeService {
             // Verifica se o nome está vazio ou contém apenas espaços.
             if (name.isBlank()) {
                 System.out.println("Erro: O nome não pode ser vazio.");
+                return;
+            }
+
+            // Verifica se o nome já está atribuído a algum id
+            if (AnimeRepository.existsByNameAndIdNot(name, id)){
+                System.out.println("Já existe um anime cadastrado com esse nome!");
                 return;
             }
 
@@ -163,7 +176,7 @@ public class AnimeService {
             AnimeRepository.update(anime);
 
         } catch (SQLException e) {
-            System.out.println("Erro ao tentar atualizar anime" + e);
+            log.error("Erro ao atualizar anime", e);
         }
     }
 }

@@ -14,7 +14,7 @@ import java.util.List;
 public class AnimeRepository {
 
     // Find
-    public static List<Anime> findByName(String nameSearch) {
+    public static List<Anime> findByName(String nameSearch) throws SQLException {
 
         System.out.println("Buscando pelo nome: " + nameSearch);
         // Lista que armazenará os animes encontrados e será retornada pelo metodo.
@@ -49,8 +49,6 @@ public class AnimeRepository {
                 animes.add(anime);
             }
 
-        } catch (SQLException e) {
-            log.error("Erro ao buscar animes", e);
         }
 
         // Retorna a lista com os animes encontrados
@@ -151,11 +149,11 @@ public class AnimeRepository {
          */
 
         String sql = """
-            SELECT 1
-            FROM anime_store.anime
-            WHERE name = ?
-            LIMIT 1;
-            """;
+                SELECT 1
+                FROM anime_store.anime
+                WHERE name = ?
+                LIMIT 1;
+                """;
 
         try (Connection connection = ConnectionFactory.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
@@ -169,7 +167,7 @@ public class AnimeRepository {
     }
 
     // Update
-    public static void update(Anime anime) {
+    public static void update(Anime anime) throws SQLException {
 
         try (Connection connection = ConnectionFactory.getConnection();
              PreparedStatement preparedStatement = createPreparedStatementUpdate(connection, anime)) {
@@ -181,8 +179,6 @@ public class AnimeRepository {
                 System.out.println("Nenhum anime atualizado");
             }
 
-        } catch (SQLException e) {
-            log.error("Erro ao tentar atualizar anime", e);
         }
     }
 
@@ -208,11 +204,11 @@ public class AnimeRepository {
     public static boolean existsById(int id) throws SQLException {
 
         String sql = """
-            SELECT 1
-            FROM anime_store.anime
-            WHERE id = ?
-            LIMIT 1;
-            """;
+                SELECT 1
+                FROM anime_store.anime
+                WHERE id = ?
+                LIMIT 1;
+                """;
 
         try (Connection connection = ConnectionFactory.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
@@ -221,6 +217,26 @@ public class AnimeRepository {
 
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 return resultSet.next();
+            }
+        }
+    }
+
+    public static boolean existsByNameAndIdNot(String name, int id) throws SQLException {
+        String sql = """
+            SELECT 1
+            FROM anime_store.anime
+            WHERE name = ? AND id <> ?
+            LIMIT 1;
+            """;
+
+        try (Connection conn = ConnectionFactory.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, name);
+            ps.setInt(2, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
             }
         }
     }

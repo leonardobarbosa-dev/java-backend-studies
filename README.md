@@ -1,129 +1,166 @@
 # Java Backend Studies
 
-Repositório criado para organizar meus estudos de Java 
-com base no curso Maratona Java do DevDojo.
+Repositório criado para organizar meus estudos de Java com base no curso Maratona Java do DevDojo.
 
-O projeto contém exemplos práticos, anotações e módulos organizados
-com foco em aprendizado contínuo, prática e revisão futura.
+O projeto contém exemplos práticos, anotações e módulos organizados com foco em aprendizado contínuo, prática e revisão futura.
 
 ---
 
 ## Objetivos
 
-- Praticar fundamentos do Java e conceitos de backend
-- Organizar os estudos por módulos e assuntos
-- Manter um repositório estruturado para futuras revisões
-- Documentar os conceitos aprendidos durante o curso
+- Praticar fundamentos do Java e conceitos de backend.
+- Organizar os estudos por módulos e assuntos.
+- Manter um repositório estruturado para futuras revisões.
+- Documentar os conceitos aprendidos durante o curso.
 
 ---
 
 ## Estrutura do Projeto
 
-```text
-src/
- └── com/
-      └── leonardobarbosa/
-           └── javastudy/
-                ├── fundamentals/
-                ├── oop/
-                ├── exceptions/
-                ├── utils/
-                │     ├── string/
-                │     │    └── regex/
-                │     ├── wrappers/
-                │     ├── date/
-                │     │    ├── legacy/
-                │     │    ├── localdate/
-                │     │    ├── localtime/
-                │     │    ├── datetime/
-                │     │    ├── zoned/
-                │     │    ├── instant/
-                │     │    ├── formatting/
-                │     │    ├── operations/
-                │     │    └── bridge/
-                │     ├── resourcebundle/
-                │     ├── io/
-                │     ├── nio/
-                │     ├── serialization/
-                │     ├── collections/
-                │     │    ├── contract/
-                │     │    ├── complexity/
-                │     │    ├── list/
-                │     │    ├── iterator/
-                │     │    ├── set/
-                │     │    ├── map/
-                │     │    └── queue/
-                │     ├── optional/
-                │     ├── streams/
-                │     │    ├── intro/
-                │     │    ├── flatmap/
-                │     │    ├── matching/
-                │     │    ├── reduce/
-                │     │    ├── generating/
-                │     │    ├── collectors/
-                │     │    │    ├── summarizing/
-                │     │    │    └── groupingby/
-                │     │    └── parallel/
-                │     └── concurrency/
-                │          ├── atomic/
-                │          ├── locks/
-                │          ├── concurrentcollections/
-                │          ├── queues/
-                │          ├── executors/
-                │          └── completablefuture/
-                ├── generics/
-                │    ├── intro/
-                │    ├── wildcard/
-                │    ├── classes/
-                │    └── methods/
-                ├── innerclasses/
-                │    ├── intro/
-                │    ├── local/
-                │    ├── anonymous/
-                │    └── staticnested/      
-                ├── lambdas/
-                │    ├── behavior/        <- parametrizando comportamentos
-                │    ├── predicate/
-                │    ├── consumer/
-                │    └── function/
-                ├── methodreference/
-                │    ├── staticmethod/
-                │    ├── instancemethod/
-                │    └── constructor/
-                ├── threads/
-                │    ├── intro/
-                │    ├── states/
-                │    ├── priority/
-                │    ├── yieldjoin/
-                │    └── synchronization/
-                ├── patterns/
-                │   ├── builder/
-                │   ├── factory/
-                │   ├── singleton/
-                │   │   ├── eager/
-                │   │   ├── lazy/
-                │   │   └── enumeration/
-                │   └── dto/
-```
+O projeto utiliza a estrutura padrão do Maven, separando o código-fonte, os recursos da aplicação e os arquivos auxiliares utilizados nos exemplos.
 
-- A estrutura é atualizada conforme novos módulos são finalizados.
+```text
+java-backend-studies/
+├── Files/
+│   └── com/leonardobarbosa/
+│       ├── serialized/
+│       └── txt_files/
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/leonardobarbosa/javastudy/
+│       │       ├── exceptions/
+│       │       │   ├── custom/
+│       │       │   ├── flow/
+│       │       │   ├── throwing/
+│       │       │   └── types/
+│       │       │       ├── checked/
+│       │       │       ├── error/
+│       │       │       └── unchecked/
+│       │       │
+│       │       ├── fundamentals/
+│       │       │   ├── arrays/
+│       │       │   ├── conditionals/
+│       │       │   └── loops/
+│       │       │
+│       │       ├── generics/
+│       │       │   ├── classes/
+│       │       │   ├── intro/
+│       │       │   ├── methods/
+│       │       │   └── wildcard/
+│       │       │
+│       │       ├── innerclasses/
+│       │       │   ├── anonymous/
+│       │       │   ├── intro/
+│       │       │   ├── local/
+│       │       │   └── staticnested/
+│       │       │
+│       │       ├── jdbc/
+│       │       │   ├── connection/
+│       │       │   ├── crud/
+│       │       │   │   ├── connection/
+│       │       │   │   ├── domain/
+│       │       │   │   ├── repository/
+│       │       │   │   ├── service/
+│       │       │   │   └── test/
+│       │       │   ├── domain/
+│       │       │   ├── listener/
+│       │       │   ├── repository/
+│       │       │   ├── service/
+│       │       │   └── test/
+│       │       │
+│       │       ├── lambdas/
+│       │       │   ├── behavior/
+│       │       │   ├── consumer/
+│       │       │   ├── function/
+│       │       │   └── predicate/
+│       │       │
+│       │       ├── methodreference/
+│       │       │   ├── constructor/
+│       │       │   ├── instancemethod/
+│       │       │   └── staticmethod/
+│       │       │
+│       │       ├── oop/
+│       │       │   ├── abstraction/
+│       │       │   ├── association/
+│       │       │   ├── classes/
+│       │       │   ├── constructors/
+│       │       │   ├── enums/
+│       │       │   ├── finalmodifier/
+│       │       │   ├── inheritance/
+│       │       │   ├── initialization/
+│       │       │   ├── interfaces/
+│       │       │   ├── methods/
+│       │       │   ├── overriding/
+│       │       │   ├── polymorphism/
+│       │       │   └── staticmodifier/
+│       │       │
+│       │       ├── patterns/
+│       │       │   ├── builder/
+│       │       │   ├── dto/
+│       │       │   ├── factory/
+│       │       │   └── singleton/
+│       │       │       ├── eager/
+│       │       │       ├── enumeration/
+│       │       │       └── lazy/
+│       │       │
+│       │       ├── threads/
+│       │       │   ├── intro/
+│       │       │   ├── priority/
+│       │       │   ├── states/
+│       │       │   ├── synchronization/
+│       │       │   └── yieldjoin/
+│       │       │
+│       │       └── utils/
+│       │           ├── collections/
+│       │           ├── concurrency/
+│       │           ├── date/
+│       │           ├── io/
+│       │           ├── nio/
+│       │           ├── optional/
+│       │           ├── resourcebundle/
+│       │           ├── serialization/
+│       │           ├── streams/
+│       │           ├── string/
+│       │           └── wrappers/
+│       │
+│       └── resources/
+│           ├── log4j2.xml
+│           ├── messages.properties
+│           ├── messages_en_US.properties
+│           └── messages_pt_BR.properties
+│
+├── .gitignore
+├── pom.xml
+├── README.md
+├── all.log
+└── file.txt
+```
 
 ---
 
 ## Organização dos Módulos
 
+Os pacotes são organizados por assunto, mantendo os exemplos relacionados agrupados em seus respectivos módulos.
+
 Cada módulo pode conter:
 
-- exemplos práticos
-- pacotes e classes separados por assunto
-- arquivos README com explicações e anotações
-- estrutura organizada para facilitar revisões
+- Exemplos práticos organizados em classes e subpacotes.
+- Pacotes separados por assunto ou responsabilidade.
+- Arquivo README com explicações e anotações.
+- Estrutura organizada para facilitar consultas e revisões.
 
 ---
 
 ## Tecnologias
 
-- Java
+- Java 21
+- Maven
+- JDBC
+- MySQL Connector/J
+- Lombok
+- Log4j2
 - IntelliJ IDEA
 - Git
 - GitHub
@@ -132,9 +169,6 @@ Cada módulo pode conter:
 
 ## Referência
 
-Este repositório segue a estrutura de estudos do curso
-Maratona Java do DevDojo.
+Este repositório segue a estrutura de estudos do curso Maratona Java do DevDojo.
 
-Além dos exemplos apresentados no curso, o projeto também contém
-exercícios, anotações e implementações adicionais desenvolvidas durante os estudos
-e revisões dos conteúdos.
+Além dos exemplos apresentados no curso, o projeto também contém exercícios, anotações e implementações adicionais desenvolvidas durante os estudos e revisões dos conteúdos.
