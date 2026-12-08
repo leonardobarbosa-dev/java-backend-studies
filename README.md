@@ -147,7 +147,6 @@ java-backend-studies/
 ├── .gitignore
 ├── pom.xml
 ├── README.md
-├── all.log
 └── file.txt
 ```
 
@@ -177,6 +176,7 @@ Cada módulo pode conter:
 - IntelliJ IDEA
 - Git
 - GitHub
+- JUnit 6
 
 ---
 
