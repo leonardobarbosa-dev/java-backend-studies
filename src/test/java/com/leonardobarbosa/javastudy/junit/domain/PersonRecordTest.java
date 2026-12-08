@@ -31,7 +31,7 @@ class PersonRecordTest {
     }
 
     @Test
-    void equals_ShouldReturnTrue_WhenRecordsHaveSameComponents() {;
+    void equals_ShouldReturnTrue_WhenRecordsHaveSameComponents() {
 
         assertEquals(personRecord1, personRecord2);
     }
@@ -46,6 +46,20 @@ class PersonRecordTest {
     void toString_ShouldReturnRecordRepresentation_WhenCalled() {
 
         assertEquals("PersonRecord[name=Leonardo, age=27]", personRecord1.toString());
+    }
+
+    @Test
+    void constructor_ThrowsNullPointerException_WhenNameIsNull() {
+        assertThrows(NullPointerException.class, () ->
+                new PersonRecord(null, 27)
+        );
+    }
+
+    @Test
+    void constructor_ThrowsIllegalArgumentException_WhenAgeIsLowerOrEqualsZero() {
+        assertThrows(IllegalArgumentException.class, () ->
+                new PersonRecord("Leonardo", 0)
+        );
     }
 
 }

@@ -141,6 +141,8 @@ java-backend-studies/
 │              └── leonardobarbosa/
 │                  └── javastudy/
 │                      └── junit/
+│                          ├──domain
+│                          │   └── PersonRecordTest.java   
 │                          └── service/
 │                              └── PersonServiceTest.java
 │

@@ -1,6 +1,5 @@
 package com.leonardobarbosa.javastudy.junit.domain;
 
-import lombok.NonNull;
 
 import java.util.Objects;
 
@@ -24,6 +23,6 @@ public record PersonRecord(String name, int age) {
     // Construtores compactos permitem validar dados recebidos pela record
     public PersonRecord {
         Objects.requireNonNull(name);   // Lança NullPointerException se nome for null
-        if (age <= 0) throw new IllegalArgumentException("Age don't be negative");
+        if (age <= 0) throw new IllegalArgumentException("Age must be greater than zero");
     }
 }
