@@ -27,109 +27,122 @@ java-backend-studies/
 │       └── txt_files/
 │
 ├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/leonardobarbosa/javastudy/
-│       │       ├── exceptions/
-│       │       │   ├── custom/
-│       │       │   ├── flow/
-│       │       │   ├── throwing/
-│       │       │   └── types/
-│       │       │       ├── checked/
-│       │       │       ├── error/
-│       │       │       └── unchecked/
-│       │       │
-│       │       ├── fundamentals/
-│       │       │   ├── arrays/
-│       │       │   ├── conditionals/
-│       │       │   └── loops/
-│       │       │
-│       │       ├── generics/
-│       │       │   ├── classes/
-│       │       │   ├── intro/
-│       │       │   ├── methods/
-│       │       │   └── wildcard/
-│       │       │
-│       │       ├── innerclasses/
-│       │       │   ├── anonymous/
-│       │       │   ├── intro/
-│       │       │   ├── local/
-│       │       │   └── staticnested/
-│       │       │
-│       │       ├── jdbc/
-│       │       │   ├── connection/
-│       │       │   ├── crud/
-│       │       │   │   ├── connection/
-│       │       │   │   ├── domain/
-│       │       │   │   ├── repository/
-│       │       │   │   ├── service/
-│       │       │   │   └── test/
-│       │       │   ├── domain/
-│       │       │   ├── listener/
-│       │       │   ├── repository/
-│       │       │   ├── service/
-│       │       │   └── test/
-│       │       │
-│       │       ├── lambdas/
-│       │       │   ├── behavior/
-│       │       │   ├── consumer/
-│       │       │   ├── function/
-│       │       │   └── predicate/
-│       │       │
-│       │       ├── methodreference/
-│       │       │   ├── constructor/
-│       │       │   ├── instancemethod/
-│       │       │   └── staticmethod/
-│       │       │
-│       │       ├── oop/
-│       │       │   ├── abstraction/
-│       │       │   ├── association/
-│       │       │   ├── classes/
-│       │       │   ├── constructors/
-│       │       │   ├── enums/
-│       │       │   ├── finalmodifier/
-│       │       │   ├── inheritance/
-│       │       │   ├── initialization/
-│       │       │   ├── interfaces/
-│       │       │   ├── methods/
-│       │       │   ├── overriding/
-│       │       │   ├── polymorphism/
-│       │       │   └── staticmodifier/
-│       │       │
-│       │       ├── patterns/
-│       │       │   ├── builder/
-│       │       │   ├── dto/
-│       │       │   ├── factory/
-│       │       │   └── singleton/
-│       │       │       ├── eager/
-│       │       │       ├── enumeration/
-│       │       │       └── lazy/
-│       │       │
-│       │       ├── threads/
-│       │       │   ├── intro/
-│       │       │   ├── priority/
-│       │       │   ├── states/
-│       │       │   ├── synchronization/
-│       │       │   └── yieldjoin/
-│       │       │
-│       │       └── utils/
-│       │           ├── collections/
-│       │           ├── concurrency/
-│       │           ├── date/
-│       │           ├── io/
-│       │           ├── nio/
-│       │           ├── optional/
-│       │           ├── resourcebundle/
-│       │           ├── serialization/
-│       │           ├── streams/
-│       │           ├── string/
-│       │           └── wrappers/
-│       │
-│       └── resources/
-│           ├── log4j2.xml
-│           ├── messages.properties
-│           ├── messages_en_US.properties
-│           └── messages_pt_BR.properties
+│   ├── main/
+│   │    ├── java/
+│   │    │   └── com/leonardobarbosa/javastudy/
+│   │    │       ├── exceptions/
+│   │    │       │   ├── custom/
+│   │    │       │   ├── flow/
+│   │    │       │   ├── throwing/
+│   │    │       │   └── types/
+│   │    │       │       ├── checked/
+│   │    │       │       ├── error/
+│   │    │       │       └── unchecked/
+│   │    │       │
+│   │    │       ├── fundamentals/
+│   │    │       │   ├── arrays/
+│   │    │       │   ├── conditionals/
+│   │    │       │   └── loops/
+│   │    │       │
+│   │    │       ├── generics/
+│   │    │       │   ├── classes/
+│   │    │       │   ├── intro/
+│   │    │       │   ├── methods/
+│   │    │       │   └── wildcard/
+│   │    │       │
+│   │    │       ├── innerclasses/
+│   │    │       │   ├── anonymous/
+│   │    │       │   ├── intro/
+│   │    │       │   ├── local/
+│   │    │       │   └── staticnested/
+│   │    │       │
+│   │    │       ├── jdbc/
+│   │    │       │   ├── connection/
+│   │    │       │   ├── crud/
+│   │    │       │   │   ├── connection/
+│   │    │       │   │   ├── domain/
+│   │    │       │   │   ├── repository/
+│   │    │       │   │   ├── service/
+│   │    │       │   │   └── test/
+│   │    │       │   ├── domain/
+│   │    │       │   ├── listener/
+│   │    │       │   ├── repository/
+│   │    │       │   ├── service/
+│   │    │       │   └── test/
+│   │    │       │
+│   │    │       ├── junit/
+│   │    │       │   ├── domain/
+│   │    │       │   └── service/
+│   │    │       │
+│   │    │       ├── lambdas/
+│   │    │       │   ├── behavior/
+│   │    │       │   ├── consumer/
+│   │    │       │   ├── function/
+│   │    │       │   └── predicate/
+│   │    │       │
+│   │    │       ├── methodreference/
+│   │    │       │   ├── constructor/
+│   │    │       │   ├── instancemethod/
+│   │    │       │   └── staticmethod/
+│   │    │       │
+│   │    │       ├── oop/
+│   │    │       │   ├── abstraction/
+│   │    │       │   ├── association/
+│   │    │       │   ├── classes/
+│   │    │       │   ├── constructors/
+│   │    │       │   ├── enums/
+│   │    │       │   ├── finalmodifier/
+│   │    │       │   ├── inheritance/
+│   │    │       │   ├── initialization/
+│   │    │       │   ├── interfaces/
+│   │    │       │   ├── methods/
+│   │    │       │   ├── overriding/
+│   │    │       │   ├── polymorphism/
+│   │    │       │   └── staticmodifier/
+│   │    │       │
+│   │    │       ├── patterns/
+│   │    │       │   ├── builder/
+│   │    │       │   ├── dto/
+│   │    │       │   ├── factory/
+│   │    │       │   └── singleton/
+│   │    │       │       ├── eager/
+│   │    │       │       ├── enumeration/
+│   │    │       │       └── lazy/
+│   │    │       │
+│   │    │       ├── threads/
+│   │    │       │   ├── intro/
+│   │    │       │   ├── priority/
+│   │    │       │   ├── states/
+│   │    │       │   ├── synchronization/
+│   │    │       │   └── yieldjoin/
+│   │    │       │
+│   │    │       └── utils/
+│   │    │           ├── collections/
+│   │    │           ├── concurrency/
+│   │    │           ├── date/
+│   │    │           ├── io/
+│   │    │           ├── nio/
+│   │    │           ├── optional/
+│   │    │           ├── resourcebundle/
+│   │    │           ├── serialization/
+│   │    │           ├── streams/
+│   │    │           ├── string/
+│   │    │           └── wrappers/
+│   │    │
+│   │    └── resources/
+│   │        ├── log4j2.xml
+│   │        ├── messages.properties
+│   │        ├── messages_en_US.properties
+│   │        └── messages_pt_BR.properties
+│   │
+│   └── test/
+│      └── java/
+│          └── com/
+│              └── leonardobarbosa/
+│                  └── javastudy/
+│                      └── junit/
+│                          └── service/
+│                              └── PersonServiceTest.java
 │
 ├── .gitignore
 ├── pom.xml

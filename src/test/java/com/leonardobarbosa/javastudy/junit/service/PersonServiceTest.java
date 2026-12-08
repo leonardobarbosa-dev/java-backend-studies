@@ -25,7 +25,7 @@ class PersonServiceTest {
 
     @Test
     @DisplayName("Deve retornar false para idade menor que 18")
-    void isAdult_ReturnTrue_WhenAgeIsLowerThan18() {
+    void isAdult_ReturnFalse_WhenAgeIsLowerThan18() {
         Assertions.assertFalse(personService.isAdult(notAdult));
     }
 
@@ -37,7 +37,7 @@ class PersonServiceTest {
 
     @Test
     @DisplayName("Deve lançar NullPointerException se Person for null")
-    void isAdult_ThrowsTNullPointerException_WhenPersonIsNull() {
+    void isAdult_ThrowsNullPointerException_WhenPersonIsNull() {
         Assertions.assertThrows(NullPointerException.class, () -> personService.isAdult(null));
     }
 
