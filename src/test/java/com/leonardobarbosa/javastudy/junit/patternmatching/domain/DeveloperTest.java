@@ -11,15 +11,16 @@ class DeveloperTest {
 
         Employee employeeDeveloper = new Developer(1, "Java");
 
-//        assertTrue(employeeDeveloper instanceof Developer);
-//
-//        if (employeeDeveloper instanceof Developer developer) {
-//            assertEquals("Java", developer.getMainLanguage());
-//        }
 
-        // forma simplificada
-        Developer developer = assertInstanceOf(Developer.class, employeeDeveloper);
-        assertEquals("Java", developer.getMainLanguage());
+        if (employeeDeveloper instanceof Developer developer) {
+            assertEquals("Java", developer.getMainLanguage());
+        } else {
+            fail("Expected Developer instance");
+        }
+
+        // forma simplificada com JUnit
+//        Developer developer = assertInstanceOf(Developer.class, employeeDeveloper);
+//        assertEquals("Java", developer.getMainLanguage());
 
     }
 

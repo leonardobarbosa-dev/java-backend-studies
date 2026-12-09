@@ -72,7 +72,7 @@ java-backend-studies/
 │   │    │       │
 │   │    │       ├── junit/
 │   │    │       │   ├── domain/
-│   │    │       │   ├── patternmathing/
+│   │    │       │   ├── patternmatching/
 │   │    │       │   │   └── domain/
 │   │    │       │   └── service/
 │   │    │       │
@@ -143,7 +143,7 @@ java-backend-studies/
 │              └── leonardobarbosa/
 │                  └── javastudy/
 │                      └── junit/
-│                          ├──domain
+│                          ├── domain
 │                          │   └── PersonRecordTest.java 
 │                          ├── patternmatching/
 │                          │   └── domain/
